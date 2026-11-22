@@ -34,13 +34,8 @@
       font-size: var(--text-3xl, 2rem);
       margin-bottom: var(--space-2);
     }
-    .book-placeholder {
-      min-height: 420px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; text-align: center;
-      gap: var(--space-4); padding: var(--space-8);
-      background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg);
-    }
-    .book-placeholder p { max-width: 46ch; color: var(--color-text-secondary); margin: 0; }
+    /* reserve space while the loader paints; the widget sizes itself after */
+    #castle-book { min-height: 900px; }
     .lp-top .container p {
       color: rgba(255,255,255,0.7);
       font-size: var(--text-lg, 1.125rem);
@@ -131,13 +126,8 @@
     <div class="container">
       <div class="contact-grid">
         <div class="scheduler-embed">
-          <!-- Booking widget goes here. Replace this placeholder with the embed code.
-               The resize listener at the bottom of this file already matches hq.castlegarage.com. -->
-          <div class="book-placeholder">
-            <h2>Online booking is on the way</h2>
-            <p>In the meantime, call us and we&rsquo;ll get you on the schedule.</p>
-            <a href="tel:+18005761397" class="btn btn-primary">Call (800) 576-1397</a>
-          </div>
+          <div id="castle-book"></div>
+          <script src="https://hq.castlegarage.com/embed/book/loader.js"></script>
         </div>
         <div class="contact-info-card">
           <h3>Get In Touch</h3>
