@@ -9,6 +9,7 @@
   <link rel="preload" href="../assets/fonts/DMSans-VariableFont.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/SourceSans3-VariableFont.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="/assets/css/castle-status.css">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
@@ -34,8 +35,6 @@
       font-size: var(--text-3xl, 2rem);
       margin-bottom: var(--space-2);
     }
-    /* reserve space while the loader paints; the widget sizes itself after */
-    #castle-status { min-height: 900px; }
     .lp-top .container p {
       color: rgba(255,255,255,0.7);
       font-size: var(--text-lg, 1.125rem);
@@ -126,8 +125,18 @@
     <div class="container">
       <div class="contact-grid">
         <div class="scheduler-embed">
-          <div id="castle-status"></div>
-          <script src="https://hq.castlegarage.com/embed/status/loader.js"></script>
+          <!-- The Job Status screens, drawn by /assets/js/castle-status.js with data from Castle Admin.
+               The form below is plain HTML so the page says what it is before any script runs. -->
+          <div id="castle-status-app" class="cs-app" data-castle-status data-api="https://hq.castlegarage.com" aria-live="polite">
+            <form class="cs-card cs-gap" action="#" onsubmit="return false">
+              <div class="cs-eyebrow cs-red">JOB STATUS</div>
+              <h2 class="cs-title cs-xl">Check The Status Of Your Job</h2>
+              <p class="cs-p cs-lg">Enter two details from the order. We&rsquo;ll show where the job stands and when we last reached out.</p>
+              <div class="cs-field"><label class="cs-label" for="status-ref-static">Order number, PO number or ZIP code</label><input id="status-ref-static" class="cs-input" type="text" autocomplete="off"></div>
+              <div class="cs-field"><label class="cs-label" for="status-proof-static">Customer&rsquo;s phone, email or last name</label><input id="status-proof-static" class="cs-input" type="text" autocomplete="off"><div class="cs-hint">As it appears on the order. With a ZIP code, use the phone or email.</div></div>
+              <button type="submit" class="cs-primary" disabled>Check Status</button>
+            </form>
+          </div>
         </div>
         <div class="contact-info-card">
           <h3>Get In Touch</h3>
@@ -193,14 +202,7 @@
     <a href="tel:+18005761397" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/></svg> Call Now</a>
   </div>
   <script src="../script.js"></script>
-  <script>
-    window.addEventListener('message', function(e) {
-      if (e.data && e.data.type === 'castle-scheduler-height') {
-        var f = document.querySelector('iframe[src*="hq.castlegarage.com"]');
-        if (f) f.style.minHeight = e.data.height + 'px';
-      }
-    });
-  </script>
+  <script src="/assets/js/castle-status.js"></script>
 <script src="https://hq.castlegarage.com/embed/chat/loader.js" async></script>
 </body>
 </html>

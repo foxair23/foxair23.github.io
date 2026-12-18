@@ -358,7 +358,7 @@
   // ── Start ──────────────────────────────────────────────────────────────────────────────
   // A customer's own link (?j=, or /status/<code> on a host that routes it), else a browser
   // the lookup remembered, else the lookup form already in the page.
-  var path = location.pathname.match(/\/status(?:-new)?\/([A-Za-z0-9]{8,40})\/?$/);
+  var path = location.pathname.match(/\/status\/([A-Za-z0-9]{8,40})\/?$/);
   var link = (path && path[1]) || new URLSearchParams(location.search).get('j');
   if (link && OK.test(link)) {
     root.setAttribute('aria-busy', 'true');
