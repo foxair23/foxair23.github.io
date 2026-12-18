@@ -130,7 +130,7 @@
       <div class="scheduler-embed">
         <!-- The booking form, drawn by /assets/js/castle-book.js with data from Castle Admin.
              What is inside the div is plain HTML so the page says what it is before any script runs. -->
-        <div id="castle-book-app" class="cb-app" data-castle-booking data-api="https://hq.castlegarage.com" data-key="f28c4e5e9db853630748e3274f1636687478fae014a1694a923f219c76f412ba" data-key-sfi="2709b972436c4eb58a0f0a09b1c4a2d023c0dd1fc5c34588a6d89a5577ac27c4" data-maps-key="AIzaSyA7cfaOpe3X-GFGApfs3rw366eRIzlhNhs">
+        <div id="castle-book-app" class="cb-app" data-castle-booking data-api="https://hq.castlegarage.com" data-key="f28c4e5e9db853630748e3274f1636687478fae014a1694a923f219c76f412ba" data-key-sfi="2709b972436c4eb58a0f0a09b1c4a2d023c0dd1fc5c34588a6d89a5577ac27c4" data-key-opener="genie_bfb8f4511125445b9364b083f2d3a4b2" data-maps-key="AIzaSyA7cfaOpe3X-GFGApfs3rw366eRIzlhNhs">
           <div class="cb-progress" aria-hidden="true">
             <div class="cb-sec"><div class="cb-sec-track"><div class="cb-dot cb-on"></div><div class="cb-line"></div></div><span class="cb-sec-label cb-now cb-reached">Service Area</span></div>
             <div class="cb-sec"><div class="cb-sec-track"><div class="cb-dot"></div><div class="cb-line"></div></div><span class="cb-sec-label">Contact</span></div>
@@ -219,7 +219,11 @@
     <a href="../contact.html" class="btn btn-primary" data-track="schedule"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg> Schedule Service</a>
   </div>
   <script src="../script.js"></script>
+  <!-- One page, three ways in, chosen by the address: ?b=<code> a customer's own booking link,
+       ?for=opener the Home Depot opener request, anything else the booking form. -->
   <script src="/assets/js/castle-book.js"></script>
+  <script src="/assets/js/castle-opener.js"></script>
+  <script src="/assets/js/castle-booklink.js"></script>
 <script src="https://hq.castlegarage.com/embed/chat/loader.js" async></script>
 </body>
 </html>

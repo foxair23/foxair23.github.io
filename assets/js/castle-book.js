@@ -23,6 +23,7 @@
  *   data-key="<Main Website key>" data-key-sfi="<SF&I key>" [data-maps-key="<Google Maps key>"]>.
  * ?from=sfi picks data-key-sfi, anything else data-key. The first screen inside the div is plain
  * HTML, so a reader with no script still sees what the page is; this script replaces it.
+ * Not this file's: ?b=<code> (castle-booklink.js) and ?for=opener (castle-opener.js, data-key-opener).
  *
  * Browser memory, the same keys and shapes as the framed form: localStorage
  * "castle_scheduler_flow_v2" (where the customer got to) and sessionStorage
@@ -37,7 +38,11 @@
 
   var API = (root.getAttribute('data-api') || 'https://hq.castlegarage.com').replace(/\/+$/, '');
   var query;
-  try { query = new URLSearchParams(location.search); } catch (e) { query = { get: function () { return null; } }; }
+  try { query = new URLSearchParams(location.search); } catch (e) { query = { get: function () { return null; }, has: function () { return false; } }; }
+  // The same page has two more ways in, each drawn by its own file: a customer's private booking
+  // link (?b=<code>, castle-booklink.js) and the Home Depot opener request (?for=opener,
+  // castle-opener.js). This form stands aside for both.
+  if (query.has('b') || query.get('for') === 'opener') return;
   // Only the two website keys. Answer Force and every other widget keep their own framed form.
   // The SFI page's ?sfi=<lead id> is ignored, as the framed form ignored it.
   var WIDGET_KEY = (query.get('from') === 'sfi' ? root.getAttribute('data-key-sfi') : root.getAttribute('data-key')) || '';
