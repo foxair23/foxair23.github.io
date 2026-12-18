@@ -6,7 +6,5 @@ Disallow: /opener
 Disallow: /opener/
 Disallow: /status
 Disallow: /status/
-Disallow: /book
-Disallow: /book/
 
 Sitemap: https://castlegarage.com/sitemap.xml

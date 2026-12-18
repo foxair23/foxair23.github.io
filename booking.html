@@ -2,11 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0;url=/contact.html">
-  <link rel="canonical" href="https://castlegarage.com/contact.html">
-  <title>Redirecting... | Castle Garage Doors &amp; Gates</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://castlegarage.com/book/">
+  <meta http-equiv="refresh" content="0;url=/book/">
+  <title>Book Service | Castle Garage Doors &amp; Gates</title>
+  <script>
+    // Moved to the one booking page (18 Dec 2026). Keep everything the link carried (?sfi=, #...).
+    (function () {
+      var q = new URLSearchParams(location.search);
+      
+      var s = q.toString();
+      location.replace('/book/' + (s ? '?' + s : '') + location.hash);
+    })();
+  </script>
 </head>
 <body>
-  <p>Redirecting to <a href="/contact.html">Schedule Service</a>&hellip;</p>
+  <p>Booking has moved to <a href="/book/">castlegarage.com/book</a>.</p>
 </body>
 </html>
