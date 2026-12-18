@@ -364,3 +364,15 @@
 .cb-app .cl-booked-day { font-family: var(--cb-font-h); font-size: 20px; font-weight: 700; color: #1A1A1A; margin: 0 0 4px; }
 .cb-app .cl-booked-win { font-size: 17px; color: #1A1A1A; margin: 0 0 12px; }
 .cb-app .cl-slot:focus-visible, .cb-app .cl-book:focus-visible, .cb-app .cl-call:focus-visible { outline: 2px solid #0F0F0F; outline-offset: 2px; }
+
+/* "Call me to book" (18 Dec 2026): a short form under How online booking works. Plain HTML, so the
+   page says what it is before any script runs; /assets/js/castle-callme.js sends it to Castle Admin. */
+.cm-form { margin-top: 0.75rem; display: grid; gap: 0.75rem; max-width: 520px; font-family: var(--font-body, 'Source Sans 3', sans-serif); }
+.cm-form label { display: block; font-weight: 600; font-size: 0.95rem; color: var(--color-text-primary, #1A1A1A); }
+.cm-form input, .cm-form textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 0.3rem; padding: 0.65rem 0.75rem; border: 1px solid #B4B4B2; border-radius: 6px; font: inherit; font-size: 16px; color: #1A1A1A; background: #FFFFFF; }
+.cm-form input:focus, .cm-form textarea:focus { outline: 2px solid var(--color-red, #C81E1E); outline-offset: 1px; border-color: transparent; }
+.cm-form button { justify-self: start; padding: 0.7rem 1.25rem; border: 0; border-radius: 6px; background: var(--color-red, #C81E1E); color: #FFFFFF; font-weight: 700; font-size: 1rem; cursor: pointer; min-height: 44px; }
+.cm-form button:disabled { opacity: 0.6; cursor: default; }
+.cm-note { margin: 0; font-size: 0.95rem; }
+.cm-note.cm-ok { color: #166534; font-weight: 600; }
+.cm-note.cm-bad { color: #A51919; font-weight: 600; }

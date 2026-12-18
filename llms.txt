@@ -25,6 +25,7 @@ Legal entity: Castle Garage Inc (dba Castle Garage Doors & Gates)
 ## Book online
 Book a repair or service visit, or request a free online estimate for a new door or opener: https://castlegarage.com/book/
 Pick a day and a morning (8 AM to 12 PM) or afternoon (12 PM to 4 PM) window; the office calls to confirm. Home Depot opener orders: https://castlegarage.com/book/?for=opener. Job status: https://castlegarage.com/status/
+Rather be called? The same page has a short "Call me to book" form (name, phone, what is wrong); the office calls back during office hours: https://castlegarage.com/book/#call-me
 
 ## Hours
 Mon–Fri 7:00 AM–6:00 PM · Sat 8:00 AM–12:00 PM · Sun closed. 24/7 emergency repair available.

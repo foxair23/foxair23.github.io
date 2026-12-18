@@ -190,6 +190,15 @@
       <p>Home Depot opener customers can <a href="/book/?for=opener">request installation dates here</a>. Clopay customers: use the link we texted or emailed you. To check where a job stands, use <a href="/status/">Job Status</a>.</p>
       <h3>Rather call?</h3>
       <p>Call <a href="tel:+18005761397">(800) 576-1397</a>, Monday to Friday 7 AM to 6 PM and Saturday 8 AM to 12 PM. 24/7 emergency repair is available.</p>
+      <h3 id="call-me">Or have us call you</h3>
+      <p>Leave your name, your phone number and what is wrong, and our office will call you to book.</p>
+      <form id="castle-callme" class="cm-form" data-api="https://hq.castlegarage.com" novalidate>
+        <label>Your name<input name="name" type="text" autocomplete="name" maxlength="80" required></label>
+        <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required></label>
+        <label>What is wrong?<textarea name="problem" rows="3" maxlength="500" required placeholder="For example: the spring broke and the door will not open"></textarea></label>
+        <button type="submit">Call me to book</button>
+        <p class="cm-note" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
@@ -246,6 +255,7 @@
   <script src="/assets/js/castle-book.js"></script>
   <script src="/assets/js/castle-opener.js"></script>
   <script src="/assets/js/castle-booklink.js"></script>
+  <script src="/assets/js/castle-callme.js"></script>
 <script src="https://hq.castlegarage.com/embed/chat/loader.js" async></script>
 </body>
 </html>
