@@ -270,6 +270,22 @@ p { max-width: 680px; }
 }
 .floating-cta .btn { box-shadow: var(--shadow-lg); }
 
+/* Castle chat bubble (added by hq.castlegarage.com/embed/chat/loader.js, fixed at bottom-right).
+   Desktop: the floating Schedule button moves left of the bubble.
+   Phones/tablets: the bubble and its window lift above the bottom tab bar (56px). */
+@media (min-width: 1024px) {
+  .floating-cta { right: 96px; bottom: 26px; }
+}
+@media (max-width: 1023px) {
+  button[aria-label="Chat with Castle Garage Doors"] {
+    right: 12px !important; bottom: calc(68px + env(safe-area-inset-bottom)) !important;
+  }
+  div:has(> iframe[title="Chat with Castle Garage Doors"]) {
+    right: 12px !important; bottom: calc(140px + env(safe-area-inset-bottom)) !important;
+    max-height: calc(100vh - 220px) !important;
+  }
+}
+
 /* ===== MEGA MENU ===== */
 .nav-dropdown { position: relative; }
 .nav-dropdown > a { display: flex; align-items: center; gap: 4px; }
