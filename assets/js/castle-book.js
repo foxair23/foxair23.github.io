@@ -160,8 +160,11 @@
   // ── Calls to Castle Admin (lib/api.ts) ─────────────────────────────────────────────────
   function jsonOrEmpty(res) { return res.json().catch(function () { return {}; }); }
 
+  // With where the visit is and what it is for, Castle Admin answers with the half days a technician can really
+  // take: working that day, able to do the job, and with room for it after the drive.
   function fetchAvailability(from, to) {
-    return fetch(API + '/api/scheduler/availability?from=' + from + '&to=' + to, { headers: { 'X-Castle-Widget-Key': WIDGET_KEY } })
+    var about = '&zip=' + encodeURIComponent(S.zip || '') + '&category=' + encodeURIComponent(S.primary_category || '') + '&service_type=' + encodeURIComponent(S.service_type || '');
+    return fetch(API + '/api/scheduler/availability?from=' + from + '&to=' + to + about, { headers: { 'X-Castle-Widget-Key': WIDGET_KEY } })
       .then(function (res) {
         if (!res.ok) return {};
         return res.json().then(function (data) { return (data && data.dates) || {}; });
@@ -1150,6 +1153,8 @@
         appointment_date: s.appointment_date,
         appointment_window_start: s.appointment_window_start,
         appointment_window_end: s.appointment_window_end,
+        // The ZIP code those times were shown for: they are checked for it once more as the visit is booked.
+        times_zip: s.zip || undefined,
         address_line1: s.address_line1,
         address_city: s.address_city,
         address_state: s.address_state,
