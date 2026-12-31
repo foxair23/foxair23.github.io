@@ -11,7 +11,9 @@
  * all to data-api with X-Castle-Widget-Key = data-key-opener:
  *   GET  /api/scheduler/config                     settings, once on load
  *   POST /api/genie-scheduler/lookup               { phone } | { email } | { last_name, postal_code }
- *   GET  /api/scheduler/availability?from=&to=     the dates step, each time it is reached
+ *   GET  /api/scheduler/availability?from=&to=&zip=&category=&service_type=&at_least=
+ *                                                  the dates step, each time it is reached: only days a
+ *                                                  technician has room for an opener at that ZIP code
  *   POST /api/genie-scheduler/photos               { action:'sign', order_id, ticket, slot, name, type, size }
  *   PUT  <signed storage URL>                      the file itself
  *   POST /api/genie-scheduler/photos               { action:'done', order_id, ticket, slot, path, name, type, size }
@@ -161,8 +163,10 @@
       return r.data;
     }).catch(function () { return { ok: false, error: 'Network error — please try again.' }; });
   }
+  // at_least: the request asks for three days, so with fewer than three left all of them are shown.
   function fetchAvailability(from, to) {
-    return fetch(API + '/api/scheduler/availability?from=' + from + '&to=' + to, { headers: { 'X-Castle-Widget-Key': WIDGET_KEY } })
+    var about = '&zip=' + encodeURIComponent(String((order && order.postal_code) || '').slice(0, 5)) + '&category=garage_door&service_type=opener_service&at_least=3';
+    return fetch(API + '/api/scheduler/availability?from=' + from + '&to=' + to + about, { headers: { 'X-Castle-Widget-Key': WIDGET_KEY } })
       .then(function (res) {
         if (!res.ok) return {};
         return res.json().then(function (data) { return (data && data.dates) || {}; });
